@@ -1,0 +1,8 @@
+{"entity_id": "svc_api", "value": 12.0, "event_type": "latency_ms"}
+{"entity_id": "svc_api", "value": 11.5, "event_type": "latency_ms"}
+{"entity_id": "svc_api", "value": 13.0, "event_type": "latency_ms"}
+{"entity_id": "svc_api", "value": 12.2, "event_type": "latency_ms"}
+{"entity_id": "svc_api", "value": 11.8, "event_type": "latency_ms"}
+{"entity_id": "svc_api", "value": 12.5, "event_type": "latency_ms"}
+{"entity_id": "svc_api", "value": 250.0, "event_type": "latency_ms"}
+{"entity_id": "svc_api", "value": 300.0, "event_type": "latency_ms"}
