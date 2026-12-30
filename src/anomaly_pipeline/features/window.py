@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from anomaly_pipeline.core.models import FeatureVector, StreamEvent
 
@@ -24,7 +24,7 @@ def compute_features(events: list[StreamEvent], entity_id: str) -> FeatureVector
     """Compute simple but useful streaming features from recent events."""
     vals = _values(events)
     n = len(vals)
-    now = events[-1].timestamp if events else datetime.now(timezone.utc)
+    now = events[-1].timestamp if events else datetime.now(UTC)
 
     if n == 0:
         features = {

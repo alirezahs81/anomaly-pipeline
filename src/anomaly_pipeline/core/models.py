@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 from uuid import uuid4
@@ -22,7 +22,7 @@ class StreamEvent(BaseModel):
     """Raw event entering the pipeline."""
 
     event_id: str = Field(default_factory=lambda: f"evt_{uuid4().hex[:12]}")
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     entity_id: str
     event_type: str = "metric"
     value: float | None = None
@@ -50,7 +50,7 @@ class Detection(BaseModel):
 
 class Alert(BaseModel):
     alert_id: str = Field(default_factory=lambda: f"alert_{uuid4().hex[:10]}")
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     entity_id: str
     event_id: str | None = None
     detections: list[Detection]
