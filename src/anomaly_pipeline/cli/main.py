@@ -59,7 +59,7 @@ def ingest(
 
 @app.command()
 def replay(
-    path: Path = typer.Argument(..., help="JSONL file of events"),
+    path: Path = typer.Argument(..., help="JSONL file of events"),  # noqa: B008
 ) -> None:
     """Replay events from a JSONL file (one StreamEvent JSON per line)."""
     pipeline = AnomalyPipeline()

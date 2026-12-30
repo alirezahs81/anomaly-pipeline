@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from collections import defaultdict, deque
 from threading import Lock
-from typing import Deque
 
 from anomaly_pipeline.core.models import Alert, StreamEvent
 
@@ -13,9 +12,9 @@ class MemoryEventBus:
     """Simple pub/sub + history buffer."""
 
     def __init__(self, max_history: int = 10_000) -> None:
-        self._events: Deque[StreamEvent] = deque(maxlen=max_history)
-        self._alerts: Deque[Alert] = deque(maxlen=max_history)
-        self._by_entity: dict[str, Deque[StreamEvent]] = defaultdict(lambda: deque(maxlen=1_000))
+        self._events: deque[StreamEvent] = deque(maxlen=max_history)
+        self._alerts: deque[Alert] = deque(maxlen=max_history)
+        self._by_entity: dict[str, deque[StreamEvent]] = defaultdict(lambda: deque(maxlen=1_000))
         self._lock = Lock()
 
     def publish_event(self, event: StreamEvent) -> None:

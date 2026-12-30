@@ -13,7 +13,6 @@ from anomaly_pipeline.detectors.rules import (
 from anomaly_pipeline.features.window import compute_features
 from anomaly_pipeline.stream.memory_bus import MemoryEventBus
 
-
 _SEVERITY_RANK = {
     Severity.INFO: 0,
     Severity.LOW: 1,
